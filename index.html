@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device width,initial-scale=1" />
+    <title>EAU | Representantes 2026</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+<style>
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #ffffff;
+        display: flex;
+        justify-content: center;
+        padding-top: 50px;
+    }
+    .card { background: white; width: 920px; box-shadow: 0 0 12px rgba(0,0,0,.15); display:flex; border-radius:8px; overflow:hidden;}
+    #tela { width:100%; padding:20px; border-right:3px solid #333; min-height:500px; box-sizing:border-box;}
+
+.instrucoes-teclas {
+    font-size: 10px;      /* fonte menor */
+    color: #111;          /* cor solicitada */
+    display: block;
+    margin-top: 6px;      /* aproxima da info anterior */
+    line-height: 1.3;     /* melhora leitura */
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff;
+}
+
+#urna-container {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  padding: 60px 20px 20px;
+  justify-content: center;
+}
+
+/* Logo sobreposta */
+#logo-sobreposto {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+#logo-sobreposto img {
+  height: 50px;
+}
+
+/* ===== LADO DIREITO DA URNA (TECLADO) ===== */
+#lado-teclado {
+    background: #212121;              /* grafite escuro clássico */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: justify;
+    align-items: center;
+}
+
+/* Teclado à direita */
+#teclado {
+  width: 360px; /* expandido para o lado direito */
+  background: #2a292c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  gap: 8px;
+}
+
+
+/* ===== GRID DOS BOTÕES NUMÉRICOS ===== */
+#teclado-numerico {
+    display: grid;
+    grid-template-columns: repeat(3, 10px);
+    grid-gap: 18px;
+    margin-bottom: 5px;
+}
+
+/* ===== BOTÕES NUMÉRICOS ===== */
+#teclado-numerico .btn-num {
+    width: 100px;
+    height: 50px;
+
+    background: #3a3a3a;             /* cinza TSE */
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #1a1a1a;      /* sombra estilo TSE */
+    transition: 0.1s ease-in-out;
+}
+
+#teclado-numerico .btn-num:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #1a1a1a;
+}
+
+/* ===== SEÇÃO DOS BOTÕES: BRANCO / CORRIGE / CONFIRMA ===== */
+#teclado-acoes {
+    display: flex;
+    gap: 12px;
+}
+
+/* Estilo padrão TSE com melhorias */
+#teclado-acoes .btn {
+    width: 110px;
+    height: 70px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.5);
+    transition: all 0.1s ease-in-out;
+}
+
+/* Branco */
+#btn-branco {
+    background: white;
+    color: black;
+}
+
+/* Corrige */
+#btn-corrige {
+    background: #d67a00;              /* laranja TSE melhorado */
+    color: white;
+}
+
+/* Confirma */
+#btn-confirma {
+    background: #0c8a2f;              /* verde TSE melhorado */
+    color: white;
+}
+
+/* Efeito de clique */
+#teclado-acoes .btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+    #foto { width:120px; height:150px; border:2px solid #000; background-size:cover; background-position:center; float:right; border-radius:6px;}
+    #numeros input { width:40px; height:48px; text-align:center; font-size:22px; margin-right:5px;}
+    #lista-candidatos { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+    #loginRA { background:white; width:400px; padding:30px; box-shadow:0 4px 12px rgba(0,0,0,0.2); text-align:center; border-radius:12px; margin-top:20px; border-top:6px solid #003366;}
+    #resultado { display:none; background:white; width:420px; margin-top:20px; padding:20px; box-shadow:0 0 10px #666; border-radius:8px;}
+    .small { font-size:12px; color:#555; }
+    #menu-topo { position: fixed; top: 0; left: 0; width: 100%; background-color: #003366; padding: 10px; display:flex; justify-content:center; gap:15px; z-index:1000; box-shadow:0 2px 5px rgba(0,0,0,0.2); }
+    #menu-topo button { background:#0055aa; color:white; border:none; padding:10px 16px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:14px; display:flex; align-items:center; gap:8px;}
+    #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color:white; padding:12px 20px; border-radius:6px; display:none; z-index:9999; box-shadow:0 4px 12px rgba(0,0,0,.3); font-weight:bold;}
+    .resultado-card { background:white; width:420px; padding:25px; border-radius:14px; box-shadow:0 4px 12px rgba(0,0,0,0.15); margin-top:20px; }
+    .badge-eleito { background:#28a745; color:white; padding:4px 10px; border-radius:12px; font-size:12px; margin-left:8px; font-weight:bold; }
+    .badge-segundo-turno { background:#ffcc00; color:#000; padding:4px 10px; border-radius:12px; font-size:12px; margin-left:8px; font-weight:bold; }
+
+#menu-topo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to right, #003366, #003366);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: top 0.3s ease;
+}
+#menu-topo button {
+  background: #00468c;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+#menu-topo button:hover {
+  background: #005fa3;
+}
+
+<head>
+  <style>
+    .urna {
+      background-color: #f9f9f9;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      font-family: 'Arial', sans-serif;
+    }
+
+#foto {
+  width: 120px;
+  height: 150px;
+  border: 2px solid #000;
+  background-size: cover;
+  background-position: center;
+  border-radius: 6px;
+  float: right;
+  margin-top: -5px; /* alinhamento da foto do candidato */
+}
+</style>
+</head>
+<body>
+
+  <div id="menu-topo">
+    <button onclick="mostrarCandidatos()"><i class="fas fa-users"></i> CANDIDATOS</button>
+    <button onclick="abrirOuFecharResultado()"><i class="fas fa-chart-bar"></i> GERAR RESULTADO</button>
+    <button onclick="pedirSenha(baixarPDF)"><i class="fas fa-file-download"></i> BAIXAR PDF</button>
+    <button onclick="pedirSenha(enviarEmail)"><i class="fas fa-envelope"></i> ENVIAR POR E-MAIL</button>
+    <button onclick="pedirSenha(confirmarReiniciar)"><i class="fas fa-redo"></i> REINICIAR VOTAÇÃO</button>
+    <button onclick="document.documentElement.requestFullscreen()">⛶</button>
+  </div>
+
+  <div style="display:flex; flex-direction:column; align-items:center; gap:6px; width:50%; max-width:550px;">
+    <!-- painel candidatos (oculto por padrão) -->
+<div id="painel-candidatos" aria-hidden="true">
+  <h4 id="titulo-candidatos" style="margin-top:20;text-align:center;"> </h4>
+  <div id="lista-candidatos"></div>
+</div>
+
+
+    <!-- LOGIN RA -->
+    <div id="loginRA">
+      <h2>ELEIÇÃO DE REPRESENTANTES 2026</h2>
+      <p>Digite seu RA: (Ex.: 000123)</p>
+      <input id="campoRA" type="text" style="font-size:22px; padding:8px; width:200px; text-align:center;">
+      <br><br>
+      <button onclick="validarRA()" style="font-size:15px; padding:8px 14px; background:green; color:white; border:none; border-radius:10px; cursor:pointer;">VALIDAR</button>
+      <p id="erroRA" style="color:red; font-weight:bold; margin-top:10px;"></p>
+      <div id="resultado"></div>
+    </div>
+
+    <!-- URNA -->
+    <div class="card" id="urna" style="display:none;">
+      <div id="tela">
+        <div id="titulo-escola-urna" style="display:flex; align-items:center; justify-content:center; gap:20px; margin-bottom:5px;">
+          <img src="logo.png" alt="Logo" class="logo-urna" style="height:40px;">
+          <h2>ESCOLA ADVENTISTA DE URUARÁ</h2>
+        </div>
+
+        <h1 id="cargo">Líder de Turma</h1>
+
+        <p style="font-size:16px; font-weight:bold;">
+          Eleitor: <span id="eleitorNome"></span><br>
+          <span id="eleitorTurma"></span>
+        </p>
+
+        <div id="foto"></div>
+        <div id="numeros" style="margin-top:20px; margin-bottom:20px;"></div>
+
+        <p>Nome: <span id="nome" style="font-weight:bold"></span></p>
+        <p><span id="partido" style="font-weight:bold"></span></p>
+
+<small class="small instrucoes-teclas"> 
+    Aperte:<br>
+    ENTER / VERDE → CONFIRMAR (quando digitar o número ou BRANCO)<br>
+    BACKSPACE / VERMELHO → CORRIGIR<br>
+    BARRA DE ESPAÇO → VOTO EM BRANCO
+</small>
+
+        </div>
+
+
+<div id="urna-container">
+  <!-- Logo sobreposta -->
+  <div id="logo-sobreposto">
+    <img src="logo_ea.png" alt="Logo Educação Adventista">
+  </div>
+
+
+      <div id="urna-container" style="padding:20px">
+        <div id="teclado">
+          <div id="teclado-numerico" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <button class="btn btn-num" onclick="tecla('1')">1</button>
+            <button class="btn btn-num" onclick="tecla('2')">2</button>
+            <button class="btn btn-num" onclick="tecla('3')">3</button>
+            <button class="btn btn-num" onclick="tecla('4')">4</button>
+            <button class="btn btn-num" onclick="tecla('5')">5</button>
+            <button class="btn btn-num" onclick="tecla('6')">6</button>
+            <button class="btn btn-num" onclick="tecla('7')">7</button>
+            <button class="btn btn-num" onclick="tecla('8')">8</button>
+            <button class="btn btn-num" onclick="tecla('9')">9</button>
+            <div></div>
+            <button class="btn btn-num" onclick="tecla('0')">0</button>
+            <div></div>
+          </div>
+
+          <div id="teclado-acoes" style="display:flex;gap:8px;margin-top:12px;">
+            <button id="btn-branco" class="btn" onclick="votarBranco()" style="padding:10px 12px;background:#fff;border-radius:8px;">BRANCO</button>
+            <button id="btn-corrige" class="btn" onclick="corrige()" style="padding:10px 12px;background:#ff9900;border-radius:8px;color:#fff;">CORRIGE</button>
+            <button id="btn-confirma" class="btn" onclick="confirma()" style="padding:10px 12px;background:#4CAF50;border-radius:8px;color:#fff;">CONFIRMA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+  <audio id="somParcial" src="parcial-votacao.mp3" preload="auto"></audio>
+  <audio id="somFinal" src="final-votacao.mp3" preload="auto"></audio>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+  /* =========================
+     DADOS / CONFIGURAÇÕES
+     ========================= */
+
+const cargos = [
+  {
+    key: "LIDER",
+    titulo: "Líder de Turma",
+    maxDigitos: 2,
+    candidatos: {
+      "11": { nome: "Bernardo Lima Albuquerque", info: "6º Ano", foto: "000700.jpg" },
+      "12": { nome: "Gabriel Sousa Alves", info: "6º Ano", foto: "001623.jpg" }
+    }
+  },
+
+  {
+    key: "SECRETARIO",
+    titulo: "Secretário de Turma",
+    maxDigitos: 2,
+    candidatos: {
+      "13": { nome: "Ana Sophia Reis Gross", info: "6º Ano", foto: "000368.jpg" },
+      "14": { nome: "João Lucas Lopes Pereira", info: "6º Ano", foto: "002297.jpg" },
+      "15": { nome: "Murilo de Sousa Matuchak", info: "6º Ano", foto: "010527.jpg" }
+    }
+  },
+
+  {
+    key: "ALUNO_CONSELHEIRO",
+    titulo: "Aluno Conselheiro",
+    maxDigitos: 2,
+    candidatos: {
+      "16": { nome: "João Lucas Lopes Pereira", info: "6º Ano", foto: "002297.jpg" },
+      "17": { nome: "Murilo de Sousa Matuchak", info: "6º Ano", foto: "010527.jpg" }
+    }
+  },
+
+  {
+    key: "PROFESSOR_CONSELHEIRO",
+    titulo: "Professor Conselheiro",
+    maxDigitos: 2,
+    candidatos: {
+      "18": { nome: "João Lucas Lopes Pereira", info: "6º Ano", foto: "002297.jpg" },
+      "19": { nome: "Murilo de Sousa Matuchak", info: "6º Ano", foto: "010527.jpg" }
+    }
+  }
+];
+
+
+  // Eleitores (exemplo) — remova/adicione conforme necessário
+  const eleitoresValidos = {
+    "002515": { nome: "Taís Stefanie Ferreira dos Santos", turma: "Turma: 6º Ano" },
+    "000961": { nome: "Danillo Veras Aguiar", turma: "1º Ano" },
+    "010252": { nome: "Eliza da Silva do Amor Divino", turma: "1º Ano" }
+    // ... demais RAs
+  };
+
+  // Lista simples para exibir no painel de candidatos
+  const candidatos = [
+    { numero: "11", nome: "Bernardo Lima Albuquerque", foto: "000700.jpg" },
+    { numero: "12", nome: "Gabriel Sousa Alves", foto: "001623.jpg" },
+    { numero: "13", nome: "Ana Sophia Reis Gross", foto: "000368.jpg" },
+    { numero: "14", nome: "João Lucas Lopes Pereira", foto: "002297.jpg" }
+  ];
+
+  /* =========================
+     ESTADO E STORAGE
+     ========================= */
+  const STORAGE_KEY = "votosEAU_multicargo_v1";
+
+  function criarVotosIniciais() {
+    const obj = {};
+    cargos.forEach(c => {
+      obj[c.key] = { BRANCO: 0, NULO: 0 };
+      Object.keys(c.candidatos || {}).forEach(num => obj[c.key][num] = 0);
+    });
+    return obj;
+  }
+  let votos = criarVotosIniciais();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) votos = Object.assign(criarVotosIniciais(), JSON.parse(raw));
+  } catch(e){ console.warn(e); }
+
+  function salvarVotosLocal(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(votos)); }
+
+  /* =========================
+     ESTADO DE VOTAÇÃO
+     ========================= */
+  let eleitorAtual = null;
+  let cargoIndex = 0;
+  let numeroDigitado = "";
+  let maxDigitos = cargos[0].maxDigitos;
+
+  /* =========================
+     FUNÇÕES DE UI / VOTAÇÃO
+     ========================= */
+
+  function atualizarNumeros() {
+    const numeros = document.getElementById("numeros");
+    let html = "";
+    for (let i=0;i<maxDigitos;i++) html += `<input value="${numeroDigitado[i]||''}" disabled>`;
+    numeros.innerHTML = html;
+  }
+
+  function atualizarTelaCargo() {
+    const cargo = cargos[cargoIndex];
+    document.getElementById("cargo").innerText = cargo.titulo;
+    document.getElementById("nome").innerText = "";
+    document.getElementById("partido").innerText = "";
+    document.getElementById("foto").style.backgroundImage = "";
+    maxDigitos = cargo.maxDigitos;
+    numeroDigitado = "";
+    atualizarNumeros();
+  }
+
+  function tecla(n){
+    if (numeroDigitado === "BRANCO") return;
+    if (numeroDigitado.length < maxDigitos) {
+      numeroDigitado += n;
+      atualizarNumeros();
+      if (numeroDigitado.length === maxDigitos) mostrarCandidato();
+    }
+  }
+
+  function mostrarCandidato(){
+    const cargo = cargos[cargoIndex];
+    const info = cargo.candidatos[numeroDigitado];
+    if (info) {
+      document.getElementById("nome").innerText = info.nome;
+      document.getElementById("partido").innerText = info.info;
+      if (info.foto) document.getElementById("foto").style.backgroundImage = `url('${info.foto}')`;
+    } else {
+      document.getElementById("nome").innerText = "VOTO NULO";
+      document.getElementById("partido").innerText = "";
+      document.getElementById("foto").style.backgroundImage = "";
+    }
+  }
+
+function mostrarCandidatos() {
+    const painel = document.getElementById("painel-candidatos");
+
+    // Alternar exibição
+    if (painel.style.display === "none" || painel.style.display === "") {
+        preencherListaDeCandidatos(); // garante carregamento
+        painel.style.display = "block";
+    } else {
+        painel.style.display = "none";
+    }
+}
+
+
+
+
+  function corrige(){ numeroDigitado=""; atualizarNumeros(); document.getElementById("nome").innerText=""; document.getElementById("partido").innerText=""; document.getElementById("foto").style.backgroundImage=""; }
+  function votarBranco(){ numeroDigitado="BRANCO"; atualizarNumeros(); document.getElementById("nome").innerText="VOTO EM BRANCO"; document.getElementById("partido").innerText=""; document.getElementById("foto").style.backgroundImage=""; }
+
+  function showMessage(text, ms=1800){
+    const toast = document.getElementById("toast");
+    toast.innerText = text; toast.style.display="block";
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(()=> toast.style.display="none", ms);
+  }
+
+  async function confirma(){
+    if (numeroDigitado.length === 0){ showMessage("Digite o número do candidato antes de confirmar (ou pressione BRANCO).",2200); return; }
+    const cargoAtual = cargos[cargoIndex];
+
+    const ehUltimo = cargoAtual.key === "PROFESSOR_CONSELHEIRO";
+    const audio = document.getElementById(ehUltimo ? "somFinal" : "somParcial");
+    try{ audio.currentTime = 0; await audio.play(); } catch(e){ /* ignorar */ }
+
+    registrarVoto(numeroDigitado);
+    showMessage("Voto registrado com sucesso!",1600);
+    numeroDigitado=""; atualizarNumeros(); document.getElementById("nome").innerText=""; document.getElementById("partido").innerText=""; document.getElementById("foto").style.backgroundImage="";
+
+    setTimeout(()=> {
+      cargoIndex++;
+      if (cargoIndex >= cargos.length) {
+        showMessage("Votação concluída. Obrigado!",2200);
+        eleitorAtual = null;
+        document.getElementById("campoRA").value = "";
+        document.getElementById("urna").style.display = "none";
+        document.getElementById("loginRA").style.display = "block";
+        cargoIndex = 0;
+      } else {
+        atualizarTelaCargo();
+      }
+    }, 600);
+  }
+
+  function registrarVoto(valor){
+    const key = cargos[cargoIndex].key;
+    if (!votos[key]) votos[key] = { BRANCO:0, NULO:0 };
+    if (valor === "BRANCO") votos[key].BRANCO = (votos[key].BRANCO||0) + 1;
+    else if (cargos[cargoIndex].candidatos[valor]) votos[key][valor] = (votos[key][valor]||0)+1;
+    else votos[key].NULO = (votos[key].NULO||0) + 1;
+    salvarVotosLocal();
+  }
+
+  /* =========================
+     LOGIN RA
+     ========================= */
+
+  function validarRA(){
+    const ra = document.getElementById("campoRA").value.trim();
+    if (!ra){ document.getElementById("erroRA").innerText = "Por favor, digite o RA."; return; }
+    if (eleitoresValidos.hasOwnProperty(ra)){
+      eleitorAtual = eleitoresValidos[ra];
+      document.getElementById("eleitorNome").innerText = eleitorAtual.nome;
+      document.getElementById("eleitorTurma").innerText = eleitorAtual.turma;
+      document.getElementById("loginRA").style.display = "none";
+      document.getElementById("urna").style.display = "flex";
+      cargoIndex = 0;
+      atualizarTelaCargo();
+      document.getElementById("erroRA").innerText = "";
+    } else {
+      document.getElementById("erroRA").innerText = "Aluno não registrado";
+    }
+  }
+
+ /* =========================
+   MENU: CANDIDATOS / RESULTADOS / PDF / EMAIL
+   ========================= */
+
+
+
+// Mostra somente os candidatos do cargo atual
+function atualizarCandidatosDoCargo() {
+    const cargoAtual = cargos[cargoIndex];
+    const lista = document.getElementById("lista-candidatos");
+
+    if (!cargoAtual || !cargoAtual.candidatos) return;
+
+    lista.innerHTML = ""; // limpa antes de mostrar
+
+    Object.keys(cargoAtual.candidatos).forEach(numero => {
+        const c = cargoAtual.candidatos[numero];
+
+        const item = document.createElement("div");
+        item.style = `
+            width: 180px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #f0f8ff;
+            text-align:center;
+            box-shadow:0 0 8px rgba(0,0,0,.15);
+            margin: 8px;
+        `;
+
+        item.innerHTML = `
+            <img src="${c.foto}" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #003366;">
+            <h4 style="margin:8px 0 4px 0;">${c.nome}</h4>
+            <p style="margin:0;font-size:14px;"><b>${numero}</b></p>
+            <small>${c.info || ""}</small>
+        `;
+
+        lista.appendChild(item);
+    });
+}
+
+function atualizarCandidatosDoCargo() {
+    const painel = document.getElementById("painel-candidatos");
+    const lista = document.getElementById("lista-candidatos");
+    const titulo = document.getElementById("titulo-candidatos");
+
+    if (!painel || !lista || !titulo) return;
+
+    // Define título automático
+    const cargoAtual = cargos[cargoIndex];
+    titulo.innerHTML = "Candidatos: " + cargoAtual.titulo;
+
+    // Limpa lista
+    lista.innerHTML = "";
+
+    // Monta todos os candidatos
+    Object.keys(cargoAtual.candidatos).forEach(num => {
+        const c = cargoAtual.candidatos[num];
+
+        const card = `
+            <div style="width:100px; padding:10px; border:1px solid #ccc; border-radius:6px; text-align:center;">
+                <img src="${c.foto}" style="width:100%; height:130px; border-radius:6px; object-fit:cover; margin-bottom:4px;">
+                <b>${c.nome}</b><br>
+                <span style="color:#666;">Nº ${num}</span><br>
+                <small>${c.info}</small>
+            </div>
+        `;
+
+        lista.innerHTML += card;
+    });
+}
+
+
+// Abrir/fechar painel e mostrar candidatos SOMENTE do cargo atual
+function mostrarCandidatos() {
+    const urna = document.getElementById("urna");
+    const painel = document.getElementById("painel-candidatos");
+
+    // ❌ Se a URNA não está aberta, não mostra o painel
+    if (urna.style.display !== "flex" && urna.style.display !== "block") {
+        showMessage("Abra a urna primeiro para visualizar os candidatos.", 2000);
+        return;
+    }
+
+    // Alternância abre/fecha
+    if (painel.style.display === "block") {
+        painel.style.display = "none";
+        painel.setAttribute("aria-hidden", "true");
+        return;
+    }
+
+    // Abre e atualiza
+    painel.style.display = "block";
+    painel.setAttribute("aria-hidden", "false");
+
+    atualizarCandidatosDoCargo();
+}
+
+
+
+function mostrarResultados() {
+  let html = `<div class="resultado-card"><h2>RESULTADO DA VOTAÇÃO</h2>`;
+
+  cargos.forEach(cargo => {
+    html += `<hr><h3>${cargo.titulo}</h3>`;
+
+    // monta lista de itens com votos
+    const itens = Object.keys(cargo.candidatos || {}).map(num => ({
+      numero: num,
+      nome: cargo.candidatos[num].nome,
+      info: cargo.candidatos[num].info,
+      votos: votos[cargo.key] ? (votos[cargo.key][num] || 0) : 0
+    }));
+
+    // ordena do maior para o menor
+    itens.sort((a, b) => b.votos - a.votos);
+
+    // se não houver candidatos, mostra aviso e segue
+    if (itens.length === 0) {
+      html += `<p>Nenhum candidato cadastrado.</p>`;
+    } else {
+      const topVotos = itens[0].votos; // maior número de votos (pode ser 0)
+      // quantos têm esse número de votos (empate no topo)
+      const qtdTop = itens.filter(i => i.votos === topVotos).length;
+
+      // pegar os números dos dois primeiros (se existirem)
+      const topDoisNumeros = itens.slice(0, 2).map(i => i.numero);
+
+      // percorre os itens e decide badge
+      itens.forEach(i => {
+        let badge = "";
+
+        // caso vencedor único (apenas 1 com topVotos e topVotos > 0)
+        if (topVotos > 0 && qtdTop === 1 && i.votos === topVotos) {
+          badge = `<span class="badge-eleito">ELEITO</span>`;
+        }
+        // caso empate no topo -> marcar 2º TURNO apenas para os 2 primeiros da lista
+        else if (topVotos > 0 && qtdTop > 1 && topDoisNumeros.includes(i.numero)) {
+          badge = `<span class="badge-segundo-turno">2º TURNO</span>`;
+        }
+
+        html += `
+          <div style="display:flex;align-items:center;margin-bottom:10px;">
+            <img src="${cargo.candidatos[i.numero].foto}" alt="${i.nome}"
+                 style="width:60px;height:60px;border-radius:50%;margin-right:12px;object-fit:cover;border:2px solid #003366;">
+            <div>
+              <b>${i.nome} (${i.numero})</b> ${badge}<br>
+              <small>${i.info}</small><br>
+              ${i.votos} ${(i.votos === 1) ? 'voto' : 'votos'}
+            </div>
+          </div>
+        `;
+      });
+
+      // brancos, nulos e total
+const br = votos[cargo.key] ? (votos[cargo.key].BRANCO || 0) : 0;
+const nl = votos[cargo.key] ? (votos[cargo.key].NULO || 0) : 0;
+
+// soma os votos dos candidatos
+const totalCandidatos = itens.reduce((acc, i) => acc + i.votos, 0);
+
+// total geral
+const totalGeral = totalCandidatos + br + nl;
+
+html += `
+  <p>
+    <b>Brancos:</b> ${br}
+    &nbsp;&nbsp; 
+    <b>Nulos:</b> ${nl}
+    &nbsp;&nbsp; 
+    <b>Total de votos:</b> ${totalGeral}
+  </p>
+`;
+
+    }
+  });
+
+  html += `<hr><small>Última atualização: ${new Date().toLocaleString()}</small></div>`;
+
+  const div = document.getElementById("resultado");
+  div.innerHTML = html;
+  div.style.display = "block";
+  showMessage("Resultados gerados.", 1400);
+}
+
+
+  function abrirOuFecharResultado(){
+    const pwd = prompt("Digite a senha para acessar o resultado:");
+    if (pwd !== "251594"){ alert("Senha incorreta!"); return; }
+    const caixa = document.getElementById("resultado");
+    if (caixa.style.display === "block") { caixa.style.display = "none"; return; }
+    mostrarResultados();
+    caixa.style.display = "block";
+  }
+
+  function baixarPDF(){
+    try {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF();
+      pdf.setFontSize(16); pdf.text("Resultado da Votação - EAU",14,20);
+      let y = 36; pdf.setFontSize(12);
+      cargos.forEach(cargo => {
+        pdf.text(`${cargo.titulo}:`,14,y); y+=8;
+        Object.keys(cargo.candidatos || {}).forEach(num => {
+          const nome = cargo.candidatos[num].nome || num;
+          const qt = votos[cargo.key] ? (votos[cargo.key][num]||0) : 0;
+          pdf.text(`  ${num} - ${nome}: ${qt} votos`, 18, y); y+=7;
+          if (y>270){ pdf.addPage(); y=20; }
+        });
+        const br = votos[cargo.key] ? (votos[cargo.key].BRANCO||0) : 0;
+        const nl = votos[cargo.key] ? (votos[cargo.key].NULO||0) : 0;
+        pdf.text(`  Brancos: ${br}`,18,y); y+=7; pdf.text(`  Nulos: ${nl}`,18,y); y+=10;
+        if (y>270){ pdf.addPage(); y=20; }
+      });
+      pdf.text(`Gerado em: ${new Date().toLocaleString()}`,14, y+6);
+      pdf.save("resultado_votacao_multicargo.pdf");
+    } catch(e){ alert("Erro ao gerar PDF: "+e.message); }
+  }
+
+  function enviarEmail(){
+    let corpo = `Resultado da Eleição - Escola Adventista de Uruará\n\n`;
+    cargos.forEach(cargo => {
+      corpo += `${cargo.titulo}:\n`;
+      Object.keys(cargo.candidatos || {}).forEach(num => {
+        const nome = cargo.candidatos[num].nome || num;
+        const qt = votos[cargo.key] ? (votos[cargo.key][num]||0) : 0;
+        corpo += `  ${num} - ${nome}: ${qt} votos\n`;
+      });
+      const br = votos[cargo.key] ? (votos[cargo.key].BRANCO||0) : 0;
+      const nl = votos[cargo.key] ? (votos[cargo.key].NULO||0) : 0;
+      corpo += `  Brancos: ${br}\n  Nulos: ${nl}\n\n`;
+    });
+    const assunto = encodeURIComponent("Resultado da Votação - EAU");
+    const corpoEnc = encodeURIComponent(corpo + `Gerado em: ${new Date().toLocaleString()}\n`);
+    window.location.href = `mailto:kevin.fernandes@adventistas.org?subject=${assunto}&body=${corpoEnc}`;
+  }
+
+  function confirmarReiniciar(){ if (confirm("Tem certeza que deseja reiniciar e zerar os votos?")) reiniciarUrna(); }
+  function reiniciarUrna(){ votos = criarVotosIniciais(); salvarVotosLocal(); mostrarResultados(); showMessage("Urna reiniciada. Votos zerados.",2000); }
+
+  function pedirSenha(callback){ const s = prompt("Digite a senha:"); if (s==="251594"){ callback(); } else if (s!==null){ alert("❌ Senha incorreta!"); } }
+
+  /* =========================
+     TECLADO FÍSICO / EVENTOS GLOBAIS
+     ========================= */
+  document.addEventListener("keydown", function(ev){
+    const loginVisivel = window.getComputedStyle(document.getElementById("loginRA")).display !== "none";
+    const urnaVisivel = window.getComputedStyle(document.getElementById("urna")).display !== "none";
+
+    if (loginVisivel && !urnaVisivel){
+      if (ev.key === "Enter"){ ev.preventDefault(); validarRA(); }
+      return;
+    }
+
+    if (urnaVisivel){
+      const k = ev.key;
+      if (!isNaN(k) && k !== " ") { ev.preventDefault(); tecla(k); }
+      else if (k === "Enter") { ev.preventDefault(); if (numeroDigitado.length === maxDigitos || numeroDigitado === "BRANCO") confirma(); else showMessage("Número incompleto.",1200); }
+      else if (k === "Backspace"){ ev.preventDefault(); corrige(); }
+      else if (k === " ") { ev.preventDefault(); votarBranco(); }
+    }
+  }, true);
+
+  // esconder menu em fullscreen
+  document.addEventListener("fullscreenchange", () => {
+    const menu = document.getElementById("menu-topo");
+    menu.style.display = document.fullscreenElement ? "none" : "flex";
+  });
+
+  // inicializa inputs
+  document.addEventListener("DOMContentLoaded", ()=> atualizarNumeros());
+  </script>
+
+</body>
+</html>
